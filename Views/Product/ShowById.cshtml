@@ -1,0 +1,15 @@
+﻿@model ProductCatalogMVC.Models.Product
+
+<h2>Product Details</h2>
+
+<div class="card" style="width: 22rem;">
+    <img src="@Model.ImageUrl" class="card-img-top" />
+    <div class="card-body">
+        <h5>@Model.ProductName</h5>
+        <p>@Model.ProductPrice.ToString("C")</p>
+        <p>@Model.Description</p>
+        <a asp-controller="Product" asp-action="ShowAll" class="btn btn-secondary">
+            Back
+        </a>
+    </div>
+</div>

@@ -1,0 +1,33 @@
+﻿@model List<ProductCatalogMVC.Models.Product>
+
+<h2>All Products</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Image</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.ProductName</td>
+                <td>@item.ProductPrice.ToString("C")</td>
+                <td>
+                    <img src="@item.ImageUrl" width="100" />
+                </td>
+                <td>
+                    <a asp-controller="Product" asp-action="ShowById" asp-route-id="@item.Id" class="btn btn-primary">
+                        Details
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
